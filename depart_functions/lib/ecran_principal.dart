@@ -8,9 +8,9 @@ class EcranPrincipal extends StatefulWidget {
   State<EcranPrincipal> createState() => _EcranPrincipalState();
 }
 
-class _EcranPrincipalState extends State<EcranPrincipal> {
+int? _resultat;
 
-  
+class _EcranPrincipalState extends State<EcranPrincipal> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -23,7 +23,19 @@ class _EcranPrincipalState extends State<EcranPrincipal> {
         child: Column(
           crossAxisAlignment: .stretch,
           children: [
-            
+            ElevatedButton(
+              onPressed: () async {
+                final reponse = await FirebaseFunctions.instance
+                    .httpsCallable('doubler')
+                    .call<int>({'nombre': 2234344});
+                setState(() {
+                  _resultat = reponse.data;
+                });
+              },
+              child: const Text('Doubler'),
+            ),
+            const SizedBox(height: 16),
+            Text('Résultat : $_resultat'),
           ],
         ),
       ),
